@@ -1,0 +1,114 @@
+[
+  {
+    "date": "2026-12-31",
+    "min_price": 3.6,
+    "max_price": 4.3,
+    "avg_price": 3.902,
+    "median_price": 3.949,
+    "dealer_count": 17,
+    "dealers": [
+      {
+        "company": "PRICERITE OIL INC",
+        "town": "PAWTUCKET",
+        "price": 3.99,
+        "updated": ""
+      },
+      {
+        "company": "PROFESSIONAL HEATING/SAVE-ON OIL",
+        "town": "SMITHFIELD",
+        "price": 4.24,
+        "updated": ""
+      },
+      {
+        "company": "A-STAR OIL",
+        "town": "CUMBERLAND",
+        "price": 3.6,
+        "updated": ""
+      },
+      {
+        "company": "UNIVERSAL OIL COMPANY",
+        "town": "CUMBERLAND",
+        "price": 4.1,
+        "updated": ""
+      },
+      {
+        "company": "AFFORDABLE FUEL",
+        "town": "SEEKONK",
+        "price": 4.04,
+        "updated": ""
+      },
+      {
+        "company": "RAMBONE & SPRAQUE OIL SERVICE INC.",
+        "town": "NORTH SCITUATE",
+        "price": 3.99,
+        "updated": ""
+      },
+      {
+        "company": "COD OIL",
+        "town": "WOONSOCKET",
+        "price": 4.179,
+        "updated": ""
+      },
+      {
+        "company": "DISCOUNT OIL BROKERS",
+        "town": "SMITHFIELD",
+        "price": 3.949,
+        "updated": ""
+      },
+      {
+        "company": "NORTHERN ENERGY LLC",
+        "town": "SMITHFIELD",
+        "price": 3.6,
+        "updated": ""
+      },
+      {
+        "company": "HENRY OIL COMPANY",
+        "town": "CUMBERLAND",
+        "price": 4.3,
+        "updated": ""
+      },
+      {
+        "company": "JENKINS OIL",
+        "town": "SMITHFIELD",
+        "price": 3.65,
+        "updated": ""
+      },
+      {
+        "company": "THE HEATING OIL LADY",
+        "town": "PAWTUCKET",
+        "price": 3.6,
+        "updated": ""
+      },
+      {
+        "company": "T & M FUEL",
+        "town": "PAWTUCKET",
+        "price": 3.89,
+        "updated": ""
+      },
+      {
+        "company": "M.J. MEEHAN EXCAVATING",
+        "town": "SMITHFIELD",
+        "price": 4.25,
+        "updated": ""
+      },
+      {
+        "company": "MAJOR OIL",
+        "town": "SMITHFIELD",
+        "price": 3.65,
+        "updated": ""
+      },
+      {
+        "company": "WICKED WARM OIL",
+        "town": "NORTH SCITUATE",
+        "price": 3.65,
+        "updated": ""
+      },
+      {
+        "company": "PAQUETTES FUEL",
+        "town": "CUMBERLAND",
+        "price": 3.65,
+        "updated": ""
+      }
+    ]
+  }
+]
