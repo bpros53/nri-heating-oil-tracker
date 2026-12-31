@@ -9,14 +9,13 @@ ZONE_URLS = [
     ("Zone 2", "https://www.newenglandoil.com/rhodeisland/zone2.asp?x=0"),
     ("Zone 4", "https://www.newenglandoil.com/rhodeisland/zone4.asp?x=0"),
 ]
-GETNETFUELS_URL = "https://getnetfuels.com/order-oil-north-central-ri/?zip=02865"
 HISTORY_FILE = "history.json"
 HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; OilPriceTracker/1.0)"}
 
 
 def normalize_name(name):
   """Normalize company/town names so minor spacing or punctuation doesn't create duplicates."""
-  cleaned = re.sub(r"\(.*?\)", "", name)  # drop parenthetical labels like "(150+ gal)"
+  cleaned = re.sub(r"\(.*?\)", "", name)
   cleaned = re.sub(r"[^a-z0-9]+", " ", cleaned.lower()).strip()
   return cleaned
 
@@ -48,41 +47,6 @@ def fetch_zone_prices(zone_label, url):
   return dealers
 
 
-def fetch_getnetfuels_price():
-  today = datetime.now().strftime("%Y-%m-%d")
-  try:
-    response = requests.get(GETNETFUELS_URL, headers=HEADERS, timeout=15)
-    response.raise_for_status()
-  except requests.RequestException as exc:
-    print(f"Warning: could not fetch GetNetFuels ({exc})")
-    return None
-
-  soup = BeautifulSoup(response.text, "html.parser")
-  text = " ".join(soup.get_text(" ", strip=True).split())
-
-  match = re.search(
-      r"Order\s+150\+\s+Gallons.{0,80}?\$([0-9]+\.[0-9]{2,3})\s*/?\s*gal",
-      text,
-      re.I,
-  )
-  if not match:
-    matches = re.findall(r"\$([3-9]\.[0-9]{2,3})\s*/?\s*gal", text, re.I)
-    if not matches:
-      print("Warning: no GetNetFuels 150+ gallon price matched.")
-      return None
-    price = min(float(m) for m in matches)
-  else:
-    price = float(match.group(1))
-
-  return {
-      "company": "GetNetFuels (150+ gal)",
-      "town": "Lincoln / North-Central RI",
-      "price": price,
-      "updated": today,
-      "source": "GetNetFuels",
-  }
-
-
 def deduplicate_dealers(raw_dealers):
   """
   Remove duplicates matching on normalized company name + town.
@@ -99,7 +63,6 @@ def deduplicate_dealers(raw_dealers):
       sources = [s.strip() for s in existing["source"].split(",")]
       if dealer["source"] not in sources:
         sources.append(dealer["source"])
-      # Keep the lower price if the two zones disagree
       if dealer["price"] < existing["price"]:
         existing.update(dealer)
       existing["source"] = ", ".join(sources)
@@ -111,10 +74,6 @@ def update_history():
   raw_dealers = []
   for label, url in ZONE_URLS:
     raw_dealers.extend(fetch_zone_prices(label, url))
-
-  getnetfuels = fetch_getnetfuels_price()
-  if getnetfuels:
-    raw_dealers.append(getnetfuels)
 
   if not raw_dealers:
     raise ValueError("No dealer prices found from any source.")
