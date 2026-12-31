@@ -3,9 +3,9 @@
     "date": "2026-12-31",
     "min_price": 3.599,
     "max_price": 4.3,
-    "avg_price": 3.863,
-    "median_price": 3.65,
-    "dealer_count": 29,
+    "avg_price": 3.873,
+    "median_price": 3.77,
+    "dealer_count": 28,
     "dealers": [
       {
         "company": "PRICERITE OIL INC",
@@ -202,13 +202,6 @@
         "price": 3.6,
         "updated": "",
         "source": "Zone 4"
-      },
-      {
-        "company": "GetNetFuels (150+ gal)",
-        "town": "Lincoln / North-Central RI",
-        "price": 3.599,
-        "updated": "2026-12-31",
-        "source": "GetNetFuels"
       }
     ]
   }
