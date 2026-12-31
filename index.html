@@ -74,4 +74,128 @@
         </div>
         <div class="stat-value" id="stat-min">—</div>
       </div>
-      <div class="card"><div class="stat-header"><span class="stat-label">Average Price</span></div><div
+      <div class="card"><div class="stat-header"><span class="stat-label">Average Price</span></div><div class="stat-value" id="stat-avg">—</div></div>
+      <div class="card"><div class="stat-header"><span class="stat-label">Highest Price</span></div><div class="stat-value" id="stat-max">—</div></div>
+      <div class="card"><div class="stat-header"><span class="stat-label">Active Dealers</span></div><div class="stat-value" id="stat-count">—</div></div>
+    </div>
+
+    <div class="card chart-box">
+      <canvas id="trendChart"></canvas>
+    </div>
+
+    <div class="card">
+      <input type="text" id="search" class="search-bar" placeholder="Filter by company or town (e.g., Cumberland, Lincoln, Smithfield)..." />
+      <table>
+        <thead>
+          <tr><th>Company</th><th>Town</th><th>Price / Gal</th><th>Site Updated</th></tr>
+        </thead>
+        <tbody id="dealer-table"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    let latestDealers = [];
+    let currentMinPrice = null;
+
+    function showStatus(msg) {
+      document.getElementById("dealer-table").innerHTML =
+        `<tr><td colspan="4" style="color:#dc2626; font-weight:600;">${msg}</td></tr>`;
+    }
+
+    function renderTable(filter = "") {
+      const tbody = document.getElementById("dealer-table");
+      const q = filter.toLowerCase();
+      const rows = latestDealers
+        .filter(d => (d.company || "").toLowerCase().includes(q) || (d.town || "").toLowerCase().includes(q))
+        .sort((a, b) => a.price - b.price || (a.company || "").localeCompare(b.company || ""));
+
+      if (rows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4">No matching dealers found.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = rows.map(d => {
+        const isBest = currentMinPrice !== null && Math.abs(d.price - currentMinPrice) < 0.0001;
+        return `
+          <tr class="${isBest ? "is-best" : ""}">
+            <td>
+              <div class="company-cell">
+                <span>${d.company}</span>
+                ${isBest ? `<span class="badge">Lowest</span>` : ""}
+              </div>
+            </td>
+            <td>${d.town}</td>
+            <td class="price-cell">$${Number(d.price).toFixed(3)}</td>
+            <td>${d.updated || "—"}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("search").addEventListener("input", e => renderTable(e.target.value));
+
+    fetch("history.json?t=" + Date.now())
+      .then(res => {
+        if (!res.ok) throw new Error(`HTTP ${res.status} loading history.json`);
+        return res.json();
+      })
+      .then(history => {
+        if (!Array.isArray(history) || history.length === 0) {
+          showStatus("history.json loaded, but it contains no entries yet.");
+          return;
+        }
+        const latest = history[history.length - 1];
+        if (!latest || !Array.isArray(latest.dealers) || latest.dealers.length === 0) {
+          showStatus("Latest entry in history.json is missing dealer data.");
+          return;
+        }
+
+        currentMinPrice = Number(latest.min_price);
+        latestDealers = latest.dealers;
+
+        const bestDealers = latestDealers.filter(
+          d => Math.abs(Number(d.price) - currentMinPrice) < 0.0001
+        );
+
+        document.getElementById("last-updated").textContent = latest.date || "—";
+        document.getElementById("stat-min").textContent = `$${currentMinPrice.toFixed(3)}`;
+        document.getElementById("stat-avg").textContent = `$${Number(latest.avg_price).toFixed(3)}`;
+        document.getElementById("stat-max").textContent = `$${Number(latest.max_price).toFixed(3)}`;
+        document.getElementById("stat-count").textContent = latest.dealer_count ?? latestDealers.length;
+
+        const tieBadge = document.getElementById("tie-badge");
+        if (bestDealers.length > 1) {
+          tieBadge.textContent = `Tie (${bestDealers.length})`;
+          tieBadge.style.display = "inline-block";
+        } else {
+          tieBadge.style.display = "none";
+        }
+
+        renderTable();
+
+        new Chart(document.getElementById("trendChart"), {
+          type: "line",
+          data: {
+            labels: history.map(h => h.date),
+            datasets: [
+              { label: "Lowest", data: history.map(h => h.min_price), borderColor: "#16a34a", tension: 0.25 },
+              { label: "Average", data: history.map(h => h.avg_price), borderColor: "#0284c7", tension: 0.25 },
+              { label: "Highest", data: history.map(h => h.max_price), borderColor: "#dc2626", tension: 0.25 }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              y: { ticks: { callback: v => "$" + Number(v).toFixed(2) } }
+            }
+          }
+        });
+      })
+      .catch(err => {
+        showStatus("Error: " + err.message);
+      });
+  </script>
+</body>
+</html>
