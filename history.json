@@ -3,9 +3,9 @@
     "date": "2026-12-31",
     "min_price": 3.599,
     "max_price": 4.3,
-    "avg_price": 3.873,
-    "median_price": 3.77,
-    "dealer_count": 28,
+    "avg_price": 3.846,
+    "median_price": 3.65,
+    "dealer_count": 21,
     "dealers": [
       {
         "company": "PRICERITE OIL INC",
@@ -19,21 +19,21 @@
         "town": "SMITHFIELD",
         "price": 4.24,
         "updated": "",
-        "source": "Zone 2"
+        "source": "Zone 2, Zone 4"
       },
       {
         "company": "A-STAR OIL",
         "town": "CUMBERLAND",
         "price": 3.6,
         "updated": "",
-        "source": "Zone 2"
+        "source": "Zone 2, Zone 4"
       },
       {
         "company": "UNIVERSAL OIL COMPANY",
         "town": "CUMBERLAND",
         "price": 4.1,
         "updated": "",
-        "source": "Zone 2"
+        "source": "Zone 2, Zone 4"
       },
       {
         "company": "AFFORDABLE FUEL",
@@ -54,7 +54,7 @@
         "town": "WOONSOCKET",
         "price": 4.179,
         "updated": "",
-        "source": "Zone 2"
+        "source": "Zone 2, Zone 4"
       },
       {
         "company": "DISCOUNT OIL BROKERS",
@@ -68,14 +68,14 @@
         "town": "SMITHFIELD",
         "price": 3.6,
         "updated": "",
-        "source": "Zone 2"
+        "source": "Zone 2, Zone 4"
       },
       {
         "company": "HENRY OIL COMPANY",
         "town": "CUMBERLAND",
         "price": 4.3,
         "updated": "",
-        "source": "Zone 2"
+        "source": "Zone 2, Zone 4"
       },
       {
         "company": "JENKINS OIL",
@@ -110,7 +110,7 @@
         "town": "SMITHFIELD",
         "price": 3.65,
         "updated": "",
-        "source": "Zone 2"
+        "source": "Zone 2, Zone 4"
       },
       {
         "company": "WICKED WARM OIL",
@@ -127,58 +127,9 @@
         "source": "Zone 2"
       },
       {
-        "company": "UNIVERSAL OIL COMPANY",
-        "town": "PROVIDENCE",
-        "price": 4.1,
-        "updated": "",
-        "source": "Zone 4"
-      },
-      {
-        "company": "A-STAR OIL",
-        "town": "CRANSTON",
-        "price": 3.6,
-        "updated": "",
-        "source": "Zone 4"
-      },
-      {
-        "company": "HENRY OIL COMPANY",
-        "town": "PROVIDENCE",
-        "price": 4.3,
-        "updated": "",
-        "source": "Zone 4"
-      },
-      {
-        "company": "MAJOR OIL",
-        "town": "PROVIDENCE",
-        "price": 3.65,
-        "updated": "",
-        "source": "Zone 4"
-      },
-      {
-        "company": "PROFESSIONAL HEATING/SAVE-ON OIL",
-        "town": "NORTH PROVIDENCE",
-        "price": 4.24,
-        "updated": "",
-        "source": "Zone 4"
-      },
-      {
-        "company": "COD OIL",
-        "town": "PROVIDENCE",
-        "price": 4.179,
-        "updated": "",
-        "source": "Zone 4"
-      },
-      {
         "company": "ELITE OIL HEATING & AIR CONDITIONING",
         "town": "EAST PROVIDENCE",
         "price": 3.64,
-        "updated": "",
-        "source": "Zone 4"
-      },
-      {
-        "company": "NORTHERN ENERGY LLC",
-        "town": "PROVIDENCE",
-        "price": 3.6,
         "updated": "",
         "source": "Zone 4"
       },
