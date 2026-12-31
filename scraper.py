@@ -49,13 +49,13 @@ def fetch_zone_prices(zone_label, url):
 
 def deduplicate_dealers(raw_dealers):
   """
-  Remove duplicates matching on normalized company name + town.
+  Remove duplicates matching strictly on normalized company name (ignoring town).
   If a duplicate exists, keep the entry with the lowest price
   and combine its source labels (e.g., 'Zone 2, Zone 4').
   """
   unique = {}
   for dealer in raw_dealers:
-    key = (normalize_name(dealer["company"]), normalize_name(dealer["town"]))
+    key = normalize_name(dealer["company"])
     if key not in unique:
       unique[key] = dict(dealer)
     else:
