@@ -38,9 +38,6 @@
     .best-card .stat-label { color: var(--best-text); font-weight: 600; }
     .stat-value { font-size: 1.6rem; font-weight: 700; }
     .best-card .stat-value { color: var(--best-text); }
-    .best-dealers {
-      margin-top: 6px; font-size: 0.82rem; color: var(--best-text); line-height: 1.35;
-    }
     .badge {
       display: inline-block; font-size: 0.7rem; font-weight: 700;
       text-transform: uppercase; letter-spacing: 0.03em;
@@ -66,7 +63,7 @@
   <div class="container">
     <header>
       <h1>Northern RI (Zone 2) Heating Oil Prices</h1>
-      <p class="subtitle">Daily automated snapshot from NewEnglandOil.com &bull; Last updated: <span id="last-updated">—</span></p>
+      <p class="subtitle">Daily automated snapshot from NewEnglandOil.com &amp; GetNetFuels &bull; Last updated: <span id="last-updated">—</span></p>
     </header>
 
     <div class="stats">
@@ -76,109 +73,5 @@
           <span id="tie-badge" class="badge" style="display:none;"></span>
         </div>
         <div class="stat-value" id="stat-min">—</div>
-        <div class="best-dealers" id="best-dealers">—</div>
       </div>
-      <div class="card"><div class="stat-header"><span class="stat-label">Average Price</span></div><div class="stat-value" id="stat-avg">—</div></div>
-      <div class="card"><div class="stat-header"><span class="stat-label">Highest Price</span></div><div class="stat-value" id="stat-max">—</div></div>
-      <div class="card"><div class="stat-header"><span class="stat-label">Active Dealers</span></div><div class="stat-value" id="stat-count">—</div></div>
-    </div>
-
-    <div class="card chart-box">
-      <canvas id="trendChart"></canvas>
-    </div>
-
-    <div class="card">
-      <input type="text" id="search" class="search-bar" placeholder="Filter by company or town (e.g., Cumberland, Lincoln, Smithfield)..." />
-      <table>
-        <thead>
-          <tr><th>Company</th><th>Town</th><th>Price / Gal</th><th>Site Updated</th></tr>
-        </thead>
-        <tbody id="dealer-table"></tbody>
-      </table>
-    </div>
-  </div>
-
-  <script>
-    let latestDealers = [];
-    let currentMinPrice = null;
-
-    function renderTable(filter = "") {
-      const tbody = document.getElementById("dealer-table");
-      const q = filter.toLowerCase();
-      const rows = latestDealers
-        .filter(d => d.company.toLowerCase().includes(q) || d.town.toLowerCase().includes(q))
-        .sort((a, b) => a.price - b.price || a.company.localeCompare(b.company));
-
-      tbody.innerHTML = rows.map(d => {
-        const isBest = currentMinPrice !== null && Math.abs(d.price - currentMinPrice) < 0.0001;
-        return `
-          <tr class="${isBest ? "is-best" : ""}">
-            <td>
-              <div class="company-cell">
-                <span>${d.company}</span>
-                ${isBest ? `<span class="badge">Lowest</span>` : ""}
-              </div>
-            </td>
-            <td>${d.town}</td>
-            <td class="price-cell">$${d.price.toFixed(3)}</td>
-            <td>${d.updated}</td>
-          </tr>
-        `;
-      }).join("");
-    }
-
-    document.getElementById("search").addEventListener("input", e => renderTable(e.target.value));
-
-    fetch("history.json?t=" + Date.now())
-      .then(res => res.json())
-      .then(history => {
-        const latest = history[history.length - 1];
-        currentMinPrice = latest.min_price;
-        latestDealers = latest.dealers;
-
-        const bestDealers = latestDealers
-          .filter(d => Math.abs(d.price - currentMinPrice) < 0.0001)
-          .sort((a, b) => a.company.localeCompare(b.company));
-
-        document.getElementById("last-updated").textContent = latest.date;
-        document.getElementById("stat-min").textContent = `$${latest.min_price.toFixed(3)}`;
-        document.getElementById("stat-avg").textContent = `$${latest.avg_price.toFixed(3)}`;
-        document.getElementById("stat-max").textContent = `$${latest.max_price.toFixed(3)}`;
-        document.getElementById("stat-count").textContent = latest.dealer_count;
-
-        const tieBadge = document.getElementById("tie-badge");
-        if (bestDealers.length > 1) {
-          tieBadge.textContent = `Tie (${bestDealers.length})`;
-          tieBadge.style.display = "inline-block";
-        } else {
-          tieBadge.style.display = "none";
-        }
-
-        document.getElementById("best-dealers").innerHTML = bestDealers
-          .map(d => `${d.company} (${d.town})`)
-          .join("<br>");
-
-        renderTable();
-
-        new Chart(document.getElementById("trendChart"), {
-          type: "line",
-          data: {
-            labels: history.map(h => h.date),
-            datasets: [
-              { label: "Lowest", data: history.map(h => h.min_price), borderColor: "#16a34a", tension: 0.25 },
-              { label: "Average", data: history.map(h => h.avg_price), borderColor: "#0284c7", tension: 0.25 },
-              { label: "Highest", data: history.map(h => h.max_price), borderColor: "#dc2626", tension: 0.25 }
-            ]
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            scales: {
-              y: { ticks: { callback: v => "$" + v.toFixed(2) } }
-            }
-          }
-        });
-      });
-  </script>
-</body>
-</html>
+      <div class="card"><div class="stat-header"><span class="stat-label">Average Price</span></div><div
