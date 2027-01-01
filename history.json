@@ -155,5 +155,162 @@
         "source": "Zone 4"
       }
     ]
+  },
+  {
+    "date": "2027-01-01",
+    "min_price": 3.599,
+    "max_price": 4.3,
+    "avg_price": 3.85,
+    "median_price": 3.65,
+    "dealer_count": 21,
+    "dealers": [
+      {
+        "company": "PRICERITE OIL INC",
+        "town": "PAWTUCKET",
+        "price": 3.99,
+        "updated": "",
+        "source": "Zone 2"
+      },
+      {
+        "company": "PROFESSIONAL HEATING/SAVE-ON OIL",
+        "town": "SMITHFIELD",
+        "price": 4.24,
+        "updated": "",
+        "source": "Zone 2, Zone 4"
+      },
+      {
+        "company": "A-STAR OIL",
+        "town": "CUMBERLAND",
+        "price": 3.6,
+        "updated": "",
+        "source": "Zone 2, Zone 4"
+      },
+      {
+        "company": "UNIVERSAL OIL COMPANY",
+        "town": "CUMBERLAND",
+        "price": 4.1,
+        "updated": "",
+        "source": "Zone 2, Zone 4"
+      },
+      {
+        "company": "AFFORDABLE FUEL",
+        "town": "SEEKONK",
+        "price": 4.04,
+        "updated": "",
+        "source": "Zone 2"
+      },
+      {
+        "company": "RAMBONE & SPRAQUE OIL SERVICE INC.",
+        "town": "NORTH SCITUATE",
+        "price": 3.99,
+        "updated": "",
+        "source": "Zone 2, Zone 4"
+      },
+      {
+        "company": "COD OIL",
+        "town": "WOONSOCKET",
+        "price": 4.269,
+        "updated": "",
+        "source": "Zone 2, Zone 4"
+      },
+      {
+        "company": "DISCOUNT OIL BROKERS",
+        "town": "SMITHFIELD",
+        "price": 3.949,
+        "updated": "",
+        "source": "Zone 2, Zone 4"
+      },
+      {
+        "company": "NORTHERN ENERGY LLC",
+        "town": "SMITHFIELD",
+        "price": 3.65,
+        "updated": "",
+        "source": "Zone 2, Zone 4"
+      },
+      {
+        "company": "HENRY OIL COMPANY",
+        "town": "CUMBERLAND",
+        "price": 4.3,
+        "updated": "",
+        "source": "Zone 2, Zone 4"
+      },
+      {
+        "company": "JENKINS OIL",
+        "town": "SMITHFIELD",
+        "price": 3.65,
+        "updated": "",
+        "source": "Zone 2, Zone 4"
+      },
+      {
+        "company": "THE HEATING OIL LADY",
+        "town": "PAWTUCKET",
+        "price": 3.6,
+        "updated": "",
+        "source": "Zone 2, Zone 4"
+      },
+      {
+        "company": "T & M FUEL",
+        "town": "PAWTUCKET",
+        "price": 3.89,
+        "updated": "",
+        "source": "Zone 2"
+      },
+      {
+        "company": "M.J. MEEHAN EXCAVATING",
+        "town": "SMITHFIELD",
+        "price": 4.15,
+        "updated": "",
+        "source": "Zone 2"
+      },
+      {
+        "company": "MAJOR OIL",
+        "town": "SMITHFIELD",
+        "price": 3.65,
+        "updated": "",
+        "source": "Zone 2, Zone 4"
+      },
+      {
+        "company": "WICKED WARM OIL",
+        "town": "NORTH SCITUATE",
+        "price": 3.65,
+        "updated": "",
+        "source": "Zone 2"
+      },
+      {
+        "company": "PAQUETTES FUEL",
+        "town": "CUMBERLAND",
+        "price": 3.65,
+        "updated": "",
+        "source": "Zone 2"
+      },
+      {
+        "company": "ELITE OIL HEATING & AIR CONDITIONING",
+        "town": "EAST PROVIDENCE",
+        "price": 3.64,
+        "updated": "",
+        "source": "Zone 4"
+      },
+      {
+        "company": "NET FUELS",
+        "town": "WEST WARWICK",
+        "price": 3.599,
+        "updated": "",
+        "source": "Zone 4"
+      },
+      {
+        "company": "PEREZ OIL",
+        "town": "CRANSTON",
+        "price": 3.65,
+        "updated": "",
+        "source": "Zone 4"
+      },
+      {
+        "company": "ADAMS FAMILY OIL",
+        "town": "EAST PROVIDENCE",
+        "price": 3.6,
+        "updated": "",
+        "source": "Zone 4"
+      }
+    ]
   }
 ]
