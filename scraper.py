@@ -33,16 +33,34 @@ def fetch_zone_prices(zone_label, url):
 
   for row in soup.find_all("tr"):
     cols = [td.get_text(" ", strip=True) for td in row.find_all("td")]
-    if len(cols) >= 4:
-      price_match = re.search(r"\$([0-9]+\.[0-9]+)", cols[2])
+    if len(cols) >= 3:
+      price_match = None
+      price_col_idx = None
+      for i, col in enumerate(cols):
+        m = re.search(r"\$([0-9]+\.[0-9]+)", col)
+        if m:
+          price_match = m
+          price_col_idx = i
+          break
+
       if price_match:
+        # Look for a date like 1/2/2027 or 12/30/26 anywhere in the row
+        updated = ""
+        for col in cols:
+          date_match = re.search(r"\b(\d{1,2}[/-]\d{1,2}(?:[/-]\d{2,4})?)\b", col)
+          if date_match:
+            updated = date_match.group(1)
+            break
+
+        # Grab company & town from the first two non-empty columns before the price
         dealers.append({
             "company": cols[0],
-            "town": cols[1],
+            "town": cols[1] if len(cols) > 1 and price_col_idx != 1 else "",
             "price": float(price_match.group(1)),
-            "updated": cols[3],
+            "updated": updated or "—",
             "source": zone_label,
         })
+
   print(f"Fetched {len(dealers)} dealers from {zone_label}")
   return dealers
 
